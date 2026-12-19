@@ -1,0 +1,9 @@
+﻿kind,name,address,latitude,longitude,note
+gathering,Kent Parkı,Kampüs Cd.,40.7605,30.3655,örnek veri
+gathering,Üniversite Stadı,Esentepe,40.742,30.332,örnek veri
+gathering,Millet Bahçesi,İstiklal,40.777,30.394,örnek veri
+pharmacy,Güven Eczanesi,Kemalpaşa Cd. 12,40.759,30.36,örnek veri
+pharmacy,Şifa Eczanesi,Çark Cd. 40,40.765,30.37,örnek veri
+pharmacy,Merkez Eczanesi (nöbetçi),Atatürk Blv. 7,40.77,30.38,örnek veri
+hospital,Devlet Hastanesi,Korucuk,40.74,30.39,örnek veri
+hospital,Acil sağlık noktası (çadır),Kent Parkı yanı,40.761,30.366,örnek veri

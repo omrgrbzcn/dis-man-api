@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pyodbc
+bcrypt
+python-dotenv
+pydantic
+# Yalnızca testler için:
+httpx

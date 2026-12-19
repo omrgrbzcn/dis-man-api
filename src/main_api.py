@@ -1,37 +1,25 @@
-#main_api.py
-from fastapi.security import APIKeyHeader
-import os
+# main_api.py
+"""DIS MAN API: afet yönetimi uygulamasının sunucusu.
+
+Çalıştırma (src klasöründe):  uvicorn main_api:app --reload
+Belgeler:                      http://127.0.0.1:8000/docs
+Tüm uçlar X-API-KEY başlığı ister (değer .env içindeki API_KEY)."""
 from dotenv import load_dotenv
-from pydantic import BaseModel, Field
-import database
-from pathlib import Path
-from fastapi import(
-    FastAPI,
-    Security,
-    HTTPException
-)
 
 load_dotenv()
 
-API_KEY = os.getenv("API_KEY")
+from fastapi import FastAPI, Security  # noqa: E402
 
-api_key_header = APIKeyHeader(name="X-API-KEY", auto_error=False)
+from deps import verify_api_key  # noqa: E402
+from routers import auth, bag, content, family, field, lookups, users, volunteers  # noqa: E402
 
-def verify_api_key(key: str = Security(api_key_header)):
-    if key != API_KEY:
-        raise HTTPException(
-            status_code=401,
-            detail="Incorrect API Key."
-        )
-    return key
+app = FastAPI(title="DIS MAN API", version="1.0.0")
 
-app = FastAPI(title="Acro API")
-db = database.Database()
+_protected = [Security(verify_api_key)]
+for module in (auth, lookups, users, family, bag, field, volunteers, content):
+    app.include_router(module.router, dependencies=_protected)
+
 
 @app.get("/")
 def main_page():
-    return{"msg": "DIS MAN API Running"}
-
-
-
-
+    return {"msg": "DIS MAN API Running"}

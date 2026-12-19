@@ -1,0 +1,21 @@
+﻿topic,keywords,step_no,step_text
+Kanama,kanama|kan|kesik,1,Önce 112'yi ara ya da birine aratın.
+Kanama,kanama|kan|kesik,2,Eldiven ya da poşet varsa eline geçir.
+Kanama,kanama|kan|kesik,3,"Temiz bir bezle yaranın üstüne doğrudan ve sıkıca bastır, bırakma."
+Kanama,kanama|kan|kesik,4,"Kan bezden geçerse bezi kaldırma, üstüne yenisini koyup bastırmaya devam et."
+Kanama,kanama|kan|kesik,5,Kırık şüphesi yoksa yaralı bölgeyi kalp hizasından yukarı kaldır.
+Kırık şüphesi,kırık|kirik|kemik|burkul,1,"Yaralı bölgeyi hareket ettirme, düzeltmeye çalışma."
+Kırık şüphesi,kırık|kirik|kemik|burkul,2,"Bölgeyi bulduğu pozisyonda, iki yanından destekleyerek sabitle."
+Kırık şüphesi,kırık|kirik|kemik|burkul,3,Açık yara varsa üstünü temiz bir bezle ört.
+Kırık şüphesi,kırık|kirik|kemik|burkul,4,"Boyun ya da sırt yaralanması şüphesinde yaralıyı kıpırdatma, 112'yi ara."
+Yanık,yanık|yanik|yandı|yandi,1,Yanan bölgeyi en az 20 dakika serin akan suyun altında tut.
+Yanık,yanık|yanik|yandı|yandi,2,"Buz, diş macunu, yoğurt ya da krem sürme."
+Yanık,yanık|yanik|yandı|yandi,3,Yanığa yapışan giysiyi çekip çıkarma.
+Yanık,yanık|yanik|yandı|yandi,4,Üstünü temiz ve nemli bir örtüyle ört. Büyük yanıkta 112'yi ara.
+Bilinç kaybı,bilinç|bilinc|bayıl|bayil|baygın,1,Omuzlarından hafifçe sarsıp yüksek sesle seslen.
+Bilinç kaybı,bilinç|bilinc|bayıl|bayil|baygın,2,Cevap yoksa 112'yi ara.
+Bilinç kaybı,bilinç|bilinc|bayıl|bayil|baygın,3,Nefes alıyorsa yan yatır ve nefesini izle.
+Bilinç kaybı,bilinç|bilinc|bayıl|bayil|baygın,4,Nefes almıyorsa ve eğitimliysen kalp masajına başla.
+Dumandan etkilenme,duman|gaz|nefes,1,Kişiyi hemen temiz havaya çıkar.
+Dumandan etkilenme,duman|gaz|nefes,2,Sıkan giysilerini gevşet.
+Dumandan etkilenme,duman|gaz|nefes,3,"Nefes darlığı, öksürük ya da baş dönmesi geçmiyorsa 112'yi ara."

@@ -1,0 +1,11 @@
+﻿step_no,title,text,is_dont,scene
+1,Deprem başladı,Gece evdesin ve yer sallanmaya başladı. Sakin ol ve olduğun yerde kal.,0,start
+2,Dışarı koşma,Sarsıntı sırasında koşmak tehlikelidir. Yaralanmaların çoğu düşen eşyalar ve merdivenlerde bu anda olur.,1,runWrong
+3,Pencereden uzak dur,"Camlar kırılabilir. Pencerelerden, aynalardan ve devrilebilecek dolaplardan uzak dur.",1,windowWrong
+4,Çök,Sağlam bir masanın yanında dizlerinin üstüne çök.,0,drop
+5,Kapan,"Masanın altına gir, başını ve enseni kollarınla koru.",0,cover
+6,Tutun,"Bir elinle masanın ayağını sıkıca tut, sarsıntı bitene kadar bekle.",0,hold
+7,Sarsıntı durunca gazı kapat,"Gaz kokusu alırsan vanayı kapat, pencereyi aç; ışık düğmesine, çakmağa dokunma.",0,afterQuake
+8,Asansörü kullanma,Elektrik kesilebilir ya da artçı sarsıntı olabilir; asansörde mahsur kalırsın.,1,elevatorWrong
+9,Merdivenden in,"Ayakkabını giy, deprem çantanı al, tırabzana tutunarak sakin in.",0,stairs
+10,Toplanma alanına git,"Toplanma alanına git, ""Güvendeyim"" bildir ve ailenle buluş.",0,gathering

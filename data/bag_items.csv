@@ -1,0 +1,40 @@
+﻿item_code,category,name,scope,qty_basis,qty_factor,unit,note,perishable
+water,Su ve gıda,İçme suyu,always,people,6,litre,"kişi başı günde 2 litre, 3 gün",1
+food,Su ve gıda,Hazır yiyecek,always,people,9,öğün,"konserve, kraker, kuru yemiş",1
+opener,Su ve gıda,Konserve açacağı,always,fixed,1,adet,,0
+first_aid,İlk yardım ve sağlık,İlk yardım çantası,always,fixed,1,adet,"sargı bezi, flaster, antiseptik, makas",1
+whistle,İlk yardım ve sağlık,Düdük,always,people,1,adet,enkaz altında sesini duyurmak için,0
+mask,İlk yardım ve sağlık,Toz maskesi,always,people,2,adet,,0
+documents,Belgeler ve para,Kimlik ve önemli belgelerin fotokopisi,always,fixed,1,set,su geçirmez poşet içinde,0
+cash,Belgeler ve para,Nakit para,always,fixed,1,,kartlar ve bankamatikler çalışmayabilir,0
+contacts,Belgeler ve para,Acil durum telefon listesi,always,fixed,1,,kâğıda yazılı; telefonun kapanabilir,0
+flashlight,Işık ve iletişim,El feneri,always,people,1,adet,,0
+batteries,Işık ve iletişim,Yedek pil,always,fixed,1,paket,fener ve radyo için,1
+radio,Işık ve iletişim,Pilli radyo,always,fixed,1,adet,elektrik ve internet kesilince haber almak için,0
+powerbank,Işık ve iletişim,Dolu powerbank ve kablo,always,fixed,1,adet,ayda bir şarj et,0
+clothes,Giyim ve barınma,Yedek kıyafet,always,people,1,kişilik,iç çamaşırı ve çorap dahil,0
+blanket,Giyim ve barınma,Battaniye ya da uyku tulumu,always,people,1,adet,,0
+shoes,Giyim ve barınma,Sağlam ayakkabı,always,fixed,1,çift,kırık cam ve molozlara karşı,0
+gloves,Giyim ve barınma,İş eldiveni,always,fixed,1,çift,,0
+wipes,Hijyen,Islak mendil,always,fixed,2,paket,,1
+hygiene,Hijyen,"Diş fırçası, sabun, tuvalet kâğıdı",always,people,1,kişilik,,0
+trash_bags,Hijyen,Çöp poşeti,always,fixed,10,adet,,0
+diapers,Bebek,Bebek bezi,baby,babies,30,adet,,0
+formula,Bebek,Mama ve biberon,baby,babies,3,günlük,,1
+baby_blanket,Bebek,Bebek battaniyesi,baby,babies,1,adet,,0
+child_photo,Çocuk,Çocuğun güncel fotoğrafı,child,fixed,1,adet,"kaybolursa tanınması için, arkasına telefonunu yaz",0
+toy,Çocuk,Küçük oyuncak ya da kitap,child,fixed,1,adet,sakinleştirmek için,0
+glasses,Yaşlı bakımı,Yedek gözlük,elderly,fixed,1,adet,,0
+hearing,Yaşlı bakımı,İşitme cihazı pili,elderly,fixed,1,paket,kullanıyorsa,1
+cane,Yaşlı bakımı,Baston ya da yürüteç,elderly,fixed,1,adet,kullanıyorsa,0
+pet_food,Evcil hayvan,Mama ve su kabı,pet,pets,3,günlük,,1
+pet_leash,Evcil hayvan,Tasma ve taşıma çantası,pet,fixed,1,adet,toplanma alanına götürmek için,0
+pet_card,Evcil hayvan,Aşı karnesi fotokopisi,pet,fixed,1,adet,,0
+thermal,Kış için ek,Termal battaniye,winter,people,1,adet,,0
+hand_warmer,Kış için ek,El ısıtıcı,winter,fixed,1,paket,,1
+hat,Kış için ek,Bere ve eldiven,winter,people,1,kişilik,,0
+extra_water,Yaz için ek,Ekstra su,summer,people,1,litre,,1
+sun,Yaz için ek,Şapka ve güneş kremi,summer,fixed,1,adet,,1
+raincoat,Sonbahar için ek,Yağmurluk,autumn,people,1,adet,,0
+dry_bag,Sonbahar için ek,Su geçirmez poşet,autumn,fixed,1,adet,belgeler ve telefon için,0
+raincoat_spring,İlkbahar için ek,Yağmurluk,spring,people,1,adet,,0
