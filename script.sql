@@ -20,6 +20,7 @@ SELECT @sql += N'ALTER TABLE ' + QUOTENAME(OBJECT_SCHEMA_NAME(parent_object_id))
 FROM sys.foreign_keys;
 EXEC sp_executesql @sql;
 GO
+DROP TABLE IF EXISTS [dbo].[USER_SESSIONS]
 DROP TABLE IF EXISTS [dbo].[USER_PREP]
 DROP TABLE IF EXISTS [dbo].[USER_BAG_ITEMS]
 DROP TABLE IF EXISTS [dbo].[TRIAGE_RESULTS]
@@ -390,6 +391,16 @@ CREATE TABLE [dbo].[USER_PREP](
 	CONSTRAINT [PK_USER_PREP] PRIMARY KEY CLUSTERED ([userID] ASC, [prep_code] ASC)
 ) ON [PRIMARY]
 GO
+CREATE TABLE [dbo].[USER_SESSIONS](
+	[sessionID] [int] IDENTITY(1,1) NOT NULL,
+	[userID] [int] NOT NULL,
+	[token_hash] [char](64) NOT NULL,
+	[create_date] [datetime2] NULL CONSTRAINT [DF_USER_SESSIONS_create_date] DEFAULT (sysdatetime()),
+	[last_used] [datetime2] NULL,
+	CONSTRAINT [PK_USER_SESSIONS] PRIMARY KEY CLUSTERED ([sessionID] ASC),
+	CONSTRAINT [UQ_USER_SESSIONS_token_hash] UNIQUE ([token_hash])
+) ON [PRIMARY]
+GO
 
 /* ---------- Yabancı anahtarlar ---------- */
 ALTER TABLE [dbo].[REPORT_TYPES] WITH CHECK ADD CONSTRAINT [FK_REPORT_TYPES_DISASTERS_disasterID] FOREIGN KEY([disasterID]) REFERENCES [dbo].[DISASTERS] ([disasterID])
@@ -430,6 +441,7 @@ ALTER TABLE [dbo].[FLOOD_REPORTS] WITH CHECK ADD CONSTRAINT [FK_FLOOD_REPORTS_US
 ALTER TABLE [dbo].[TRIAGE_RESULTS] WITH CHECK ADD CONSTRAINT [FK_TRIAGE_RESULTS_USERS_userID] FOREIGN KEY([userID]) REFERENCES [dbo].[USERS] ([userID]) ON DELETE CASCADE
 ALTER TABLE [dbo].[USER_BAG_ITEMS] WITH CHECK ADD CONSTRAINT [FK_USER_BAG_ITEMS_USERS_userID] FOREIGN KEY([userID]) REFERENCES [dbo].[USERS] ([userID]) ON DELETE CASCADE
 ALTER TABLE [dbo].[USER_PREP] WITH CHECK ADD CONSTRAINT [FK_USER_PREP_USERS_userID] FOREIGN KEY([userID]) REFERENCES [dbo].[USERS] ([userID]) ON DELETE CASCADE
+ALTER TABLE [dbo].[USER_SESSIONS] WITH CHECK ADD CONSTRAINT [FK_USER_SESSIONS_USERS_userID] FOREIGN KEY([userID]) REFERENCES [dbo].[USERS] ([userID]) ON DELETE CASCADE
 GO
 
 /* ---------- Başlangıç verileri ---------- */
@@ -513,6 +525,7 @@ INSERT [dbo].[HAZARD_TYPES] ([hazard_typeID], [hazard_code], [hazard_name]) VALU
 INSERT [dbo].[HAZARD_TYPES] ([hazard_typeID], [hazard_code], [hazard_name]) VALUES (3, N'powerLine', N'Kopan elektrik teli')
 INSERT [dbo].[HAZARD_TYPES] ([hazard_typeID], [hazard_code], [hazard_name]) VALUES (4, N'damagedBuilding', N'Hasarlı bina')
 INSERT [dbo].[HAZARD_TYPES] ([hazard_typeID], [hazard_code], [hazard_name]) VALUES (5, N'flooding', N'Su birikintisi')
+INSERT [dbo].[HAZARD_TYPES] ([hazard_typeID], [hazard_code], [hazard_name]) VALUES (6, N'fire', N'Yangın')
 SET IDENTITY_INSERT [dbo].[HAZARD_TYPES] OFF
 GO
 SET IDENTITY_INSERT [dbo].[NEED_STATUSES] ON

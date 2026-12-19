@@ -1,9 +1,16 @@
-"""Kayıt ve giriş. Kayıt telefon numarasıyla yapılır (e-posta yok)."""
+"""Kayıt, giriş ve "Beni hatırla" oturumu. Kayıt telefon numarasıyla yapılır.
+
+"Beni hatırla" seçilirse sunucu rastgele bir oturum anahtarı (token) üretir.
+Uygulama şifreyi değil bu anahtarı saklar; veritabanında anahtarın yalnızca
+SHA-256 özeti tutulur. Çıkış yapınca anahtar silinir."""
+import hashlib
+import secrets
+
 import bcrypt
 from fastapi import APIRouter, HTTPException
 
 from deps import db, normalize_phone, now, require_user
-from schemas import LoginIn, RegisterIn
+from schemas import LoginIn, RegisterIn, TokenIn
 
 router = APIRouter(prefix="/auth", tags=["Giriş ve kayıt"])
 
@@ -11,6 +18,25 @@ router = APIRouter(prefix="/auth", tags=["Giriş ve kayıt"])
 def _pw(password: str) -> bytes:
     # bcrypt en fazla 72 bayt kullanır.
     return password.encode("utf-8")[:72]
+
+
+def _hash_token(token: str) -> str:
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+def _with_session(s, user_id, remember):
+    """Kullanıcı bilgisini döndürür; remember ise yeni oturum anahtarı ekler."""
+    user = dict(require_user(s, user_id))
+    if remember:
+        token = secrets.token_urlsafe(32)
+        s.insert("USER_SESSIONS", {
+            "userID": user_id,
+            "token_hash": _hash_token(token),
+            "create_date": now(),
+            "last_used": now(),
+        }, pk="sessionID")
+        user["token"] = token
+    return user
 
 
 @router.post("/register", status_code=201)
@@ -33,7 +59,7 @@ def register(body: RegisterIn):
             "UPDATE [FAMILY] SET [linked_userID] = ? WHERE [family_phone] = ? AND [linked_userID] IS NULL",
             (user_id, phone),
         )
-        return require_user(s, user_id)
+        return _with_session(s, user_id, body.remember)
 
 
 @router.post("/login")
@@ -47,4 +73,29 @@ def login(body: LoginIn):
             raise HTTPException(status_code=401, detail="Telefon numarası ya da şifre yanlış.")
         if not row["is_active"]:
             raise HTTPException(status_code=403, detail="Hesap kapalı.")
-        return require_user(s, row["userID"])
+        return _with_session(s, row["userID"], body.remember)
+
+
+@router.post("/session")
+def resume_session(body: TokenIn):
+    """Uygulama açılınca kayıtlı oturum anahtarıyla otomatik giriş."""
+    with db.session() as s:
+        session = s.fetch_one(
+            "SELECT [sessionID], [userID] FROM [USER_SESSIONS] WHERE [token_hash] = ?",
+            (_hash_token(body.token),),
+        )
+        if session is None:
+            raise HTTPException(status_code=401, detail="Oturumun süresi doldu, yeniden giriş yap.")
+        user = require_user(s, session["userID"])
+        if not user["is_active"]:
+            raise HTTPException(status_code=403, detail="Hesap kapalı.")
+        s.execute("UPDATE [USER_SESSIONS] SET [last_used] = ? WHERE [sessionID] = ?",
+                  (now(), session["sessionID"]))
+        return user
+
+
+@router.post("/logout")
+def logout(body: TokenIn):
+    with db.session() as s:
+        s.execute("DELETE FROM [USER_SESSIONS] WHERE [token_hash] = ?", (_hash_token(body.token),))
+        return {"ok": True}

@@ -2,34 +2,37 @@
 
 Afet uygulamasının sunucusu: FastAPI + SQL Server Express.
 
-## Kurulum
+## Çalıştırma (en kolay yol)
 
-1. Sanal ortamı açın ve paketleri kurun:
-   ```
-   .venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
-2. `.env` dosyasında `API_KEY` olsun (örnek için `.env.example`).
-3. Veritabanını kurun. İki yol var:
-   - SSMS'te `script.sql` dosyasını açıp **F5** ile çalıştırın, ya da
-   - `python src\database.py`
-   
-   **Dikkat:** betik `dismanagerDB` içindeki tabloları silip yeniden oluşturur.
-4. Sunucuyu başlatın:
-   ```
-   cd src
-   uvicorn main_api:app --reload
-   ```
-5. Tüm uçları denemek için: http://127.0.0.1:8000/docs
-   (Sağ üstteki **Authorize** düğmesine `API_KEY` değerini yazın.)
+1. `.env` dosyasında `API_KEY` olsun (örnek için `.env.example`).
+2. SQL Server Express (`SQLEXPRESS`) açık olsun.
+3. **`calistir.bat` dosyasına çift tıklayın.** Betik:
+   - sanal ortamı ve eksik paketleri (uvicorn dahil) kurar,
+   - sunucuyu `http://127.0.0.1:8000` adresinde başlatır.
+4. Sunucu açılırken veritabanını kendisi kontrol eder:
+   - `dismanagerDB` ya da tablolar **yoksa** `script.sql` çalıştırılır,
+   - **varsa kayıtlı verilere dokunulmaz**, yalnızca yeni tablolar (ör. `USER_SESSIONS`) eklenir.
+5. Denemek için: http://127.0.0.1:8000/docs (sağ üstte **Authorize** → `API_KEY`).
+   Bağlantı durumu: http://127.0.0.1:8000/health
 
-Tüm uçlar `X-API-KEY` başlığı ister. Yalnızca `GET /` açıktır.
+Elle çalıştırmak isterseniz:
+```
+.venv\Scripts\activate
+pip install -r requirements.txt
+cd src
+uvicorn main_api:app --host 0.0.0.0 --port 8000 --reload
+```
+
+**Dikkat:** `script.sql`'i elle (SSMS'te F5) çalıştırmak tüm tabloları silip yeniden kurar.
+
+Tüm uçlar `X-API-KEY` başlığı ister. Yalnızca `GET /` ve `GET /health` açıktır.
+Flutter web (Chrome) için `localhost` kaynaklı isteklere CORS izni verilir.
 
 ## Uçlar
 
 | Konu | Uçlar |
 |---|---|
-| Giriş | `POST /auth/register`, `POST /auth/login` (telefon + şifre) |
+| Giriş | `POST /auth/register`, `POST /auth/login` (telefon + şifre, `remember: true` ile oturum anahtarı döner), `POST /auth/session` (anahtarla otomatik giriş), `POST /auth/logout` |
 | Sözlükler | `GET /lookups` |
 | Profil | `GET /users/{id}`, `GET/POST /users/{id}/address`, `GET/POST /users/{id}/illnesses`, `GET/POST /users/{id}/medicines`, `POST /users/{id}/medicines/{user_medID}/delete`, `GET/POST /users/{id}/pets`, `POST /users/{id}/pets/{petID}/delete`, `POST /users/{id}/location`, `GET /users/{id}/prep`, `POST /users/{id}/prep/{kod}/complete` |
 | Aile | `GET /users/{id}/family`, `POST /users/{id}/family/send-code`, `POST /users/{id}/family`, `POST /family/{familyID}/status`, `POST /family/{familyID}/illnesses`, `POST /family/{familyID}/delete` |

@@ -19,11 +19,17 @@ class RegisterIn(BaseModel):
     username: str = Field(min_length=1, max_length=50)
     phone: str
     password: str = Field(min_length=6, max_length=72)
+    remember: bool = False
 
 
 class LoginIn(BaseModel):
     phone: str
     password: str
+    remember: bool = False
+
+
+class TokenIn(BaseModel):
+    token: str = Field(min_length=10, max_length=200)
 
 
 class AddressIn(BaseModel):
@@ -100,7 +106,7 @@ class NeedIn(Location):
 
 class HazardIn(BaseModel):
     user_id: Optional[int] = None
-    hazard_type: Literal["roadCollapse", "gasLeak", "powerLine", "damagedBuilding", "flooding"]
+    hazard_type: Literal["roadCollapse", "gasLeak", "powerLine", "damagedBuilding", "flooding", "fire"]
     latitude: float = Field(ge=-90, le=90)
     longitude: float = Field(ge=-180, le=180)
 

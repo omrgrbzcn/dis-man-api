@@ -122,6 +122,48 @@ class Database:
             print(f"Create Database: {error}")
             raise
 
+    def ensure_ready(self):
+        """Sunucu açılırken çağrılır. Veritabanı ya da tablolar yoksa script.sql'i çalıştırır.
+        Varsa VERİLERE DOKUNMAZ; yalnızca sonradan eklenen tablo ve kayıtları ekler."""
+        import pyodbc
+        with pyodbc.connect(self.master_connect, autocommit=True) as connect:
+            exists = connect.cursor().execute("SELECT DB_ID(?)", self.database).fetchone()[0]
+        if exists is None:
+            self.create_database()
+            return "Veritabanı ilk kez kuruldu."
+        with self.session() as s:
+            if s.scalar("SELECT OBJECT_ID(N'dbo.USERS') AS [id]") is None:
+                needs_script = True
+            else:
+                needs_script = False
+                for sql in _MIGRATIONS:
+                    s.execute(sql)
+        if needs_script:
+            self.create_database()
+            return "Tablolar ilk kez kuruldu."
+        return "Veritabanı hazır, kayıtlı veriler korundu."
+
+
+# Var olan veritabanına sonradan eklenenler. Her biri tekrar çalışsa da zararsız.
+_MIGRATIONS = [
+    """IF OBJECT_ID(N'dbo.USER_SESSIONS') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[USER_SESSIONS](
+        [sessionID] [int] IDENTITY(1,1) NOT NULL,
+        [userID] [int] NOT NULL,
+        [token_hash] [char](64) NOT NULL,
+        [create_date] [datetime2] NULL CONSTRAINT [DF_USER_SESSIONS_create_date] DEFAULT (sysdatetime()),
+        [last_used] [datetime2] NULL,
+        CONSTRAINT [PK_USER_SESSIONS] PRIMARY KEY CLUSTERED ([sessionID] ASC),
+        CONSTRAINT [UQ_USER_SESSIONS_token_hash] UNIQUE ([token_hash]),
+        CONSTRAINT [FK_USER_SESSIONS_USERS_userID] FOREIGN KEY([userID])
+            REFERENCES [dbo].[USERS] ([userID]) ON DELETE CASCADE
+    )
+END""",
+    """IF NOT EXISTS (SELECT 1 FROM [dbo].[HAZARD_TYPES] WHERE [hazard_code] = 'fire')
+    INSERT INTO [dbo].[HAZARD_TYPES] ([hazard_code], [hazard_name]) VALUES ('fire', N'Yangın')""",
+]
+
 
 if __name__ == "__main__":
     from dotenv import load_dotenv

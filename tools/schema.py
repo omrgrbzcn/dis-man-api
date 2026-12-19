@@ -308,6 +308,16 @@ table("USER_PREP", [
 ], pk=["userID", "prep_code"], fks=[fk(["userID"], "USERS", ["userID"], cascade=True)])
 
 
+# --- Oturum ("Beni hatırla") ---
+table("USER_SESSIONS", [
+    col("sessionID", "id"),
+    col("userID", "int", False),
+    col("token_hash", "char(64)", False),
+    col("create_date", "datetime2", True, NOW),
+    col("last_used", "datetime2"),
+], fks=[fk(["userID"], "USERS", ["userID"], cascade=True)], uniques=[["token_hash"]])
+
+
 # --- Başlangıç verileri ---
 SEEDS = [
     ("USER_TYPES", ["user_typesID", "user_type"], [(1, "user"), (2, "admin"), (3, "officer")]),
@@ -352,7 +362,7 @@ SEEDS = [
     ("HAZARD_TYPES", ["hazard_typeID", "hazard_code", "hazard_name"], [
         (1, "roadCollapse", "Yol çöktü"), (2, "gasLeak", "Gaz kaçağı"),
         (3, "powerLine", "Kopan elektrik teli"), (4, "damagedBuilding", "Hasarlı bina"),
-        (5, "flooding", "Su birikintisi"),
+        (5, "flooding", "Su birikintisi"), (6, "fire", "Yangın"),
     ]),
     ("NEED_STATUSES", ["need_statusID", "status_code", "status_name"], [
         (1, "received", "Talep alındı"), (2, "onTheWay", "Yola çıktı"),

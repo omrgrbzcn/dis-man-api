@@ -97,6 +97,21 @@ def test_all():
     call("post", "/auth/login", 200, json={"phone": "5551112233", "password": "123456"})
     call("post", "/auth/login", 401, json={"phone": "05551112233", "password": "yanlis1"})
 
+    # Beni hatırla: oturum anahtarı
+    assert "token" not in call("post", "/auth/login", json={"phone": "05551112233", "password": "123456"})
+    remembered = call("post", "/auth/login", json={"phone": "05551112233", "password": "123456", "remember": True})
+    token = remembered["token"]
+    assert call("post", "/auth/session", json={"token": token})["userID"] == uid
+    call("post", "/auth/logout", json={"token": token})
+    call("post", "/auth/session", 401, json={"token": token})
+
+    # CORS (Flutter web) ve sağlık ucu
+    pre = client.options("/auth/login", headers={"Origin": "http://localhost:5555",
+                                                 "Access-Control-Request-Method": "POST",
+                                                 "Access-Control-Request-Headers": "x-api-key,content-type"})
+    assert pre.status_code == 200 and pre.headers["access-control-allow-origin"] == "http://localhost:5555"
+    assert client.get("/health").json()["database"] == "ok"
+
     # Profil
     call("post", f"/users/{uid}/address", json={"address_desc": "Kemalpaşa Mah. 12. Sk. No 4 D 3, Serdivan"})
     a = call("post", f"/users/{uid}/address", json={"address_desc": "Yeni adres", "city": "Sakarya"})
@@ -222,6 +237,8 @@ def test_all():
     assert len(call("get", "/content/simulation")) == 10
     assert len(call("get", "/content/need-items")) == 9
     call("get", "/content/olmayan", 404)
+    fire = call("post", "/hazards", 201, json={"hazard_type": "fire", "latitude": 40.76, "longitude": 30.36})
+    assert fire["hazard_code"] == "fire"
 
     # Silmeler ve ilişkiler
     call("post", f"/users/{uid}/medicines/{meds[0]['user_medID']}/delete")
